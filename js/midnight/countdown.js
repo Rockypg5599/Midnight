@@ -1,60 +1,4 @@
-const TIME_ZONE = 'Europe/London';
-const TARGET_COMPONENTS = Object.freeze({
-  year: 2027,
-  month: 1,
-  day: 1,
-  hour: 0,
-  minute: 0,
-  second: 0
-});
-
-const londonDateTimeFormatter = new Intl.DateTimeFormat('en-GB', {
-  timeZone: TIME_ZONE,
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-  hour: '2-digit',
-  minute: '2-digit',
-  second: '2-digit',
-  hourCycle: 'h23'
-});
-
-function londonWallTimeToEpoch(components) {
-  const desiredAsUTC = Date.UTC(
-    components.year,
-    components.month - 1,
-    components.day,
-    components.hour,
-    components.minute,
-    components.second
-  );
-  let epoch = desiredAsUTC;
-
-  // Correct the UTC guess until it formats as the requested London wall time.
-  // This applies the zone's offset for the target date (including DST rules).
-  for (let attempt = 0; attempt < 4; attempt += 1) {
-    const parts = Object.fromEntries(
-      londonDateTimeFormatter.formatToParts(new Date(epoch))
-        .filter(({ type }) => type !== 'literal')
-        .map(({ type, value }) => [type, Number(value)])
-    );
-    const formattedAsUTC = Date.UTC(
-      parts.year,
-      parts.month - 1,
-      parts.day,
-      parts.hour,
-      parts.minute,
-      parts.second
-    );
-    const correction = desiredAsUTC - formattedAsUTC;
-    epoch += correction;
-    if (correction === 0) break;
-  }
-
-  return epoch;
-}
-
-const TARGET_EPOCH = londonWallTimeToEpoch(TARGET_COMPONENTS);
+const TARGET_EPOCH = Date.UTC(2027, 0, 1, 0, 0, 0); // London is on GMT (UTC+0) on 1 January.
 const UNIT_WIDTHS = Object.freeze({ days: 3, hours: 2, minutes: 2, seconds: 2 });
 const BEFORE_CAPTION = 'until New Year 2027';
 const AFTER_CAPTION = 'Happy New Year!';
@@ -136,7 +80,7 @@ export function initCountdown(root = document) {
   function tick() {
     if (destroyed) return;
 
-    const now = new Date(Date.now());
+    const now = new Date();
     const remaining = Math.max(0, TARGET_EPOCH - now.getTime());
     const totalSeconds = Math.ceil(remaining / 1000);
     updateUnit('days', Math.floor(totalSeconds / 86400));
