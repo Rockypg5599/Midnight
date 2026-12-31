@@ -7,10 +7,8 @@ export default defineConfig({
     outDir: 'dist',
     emptyOutDir: true,
     rollupOptions: {
-      input: {
-        main: 'index.html',
-        tree: 'tree.html'
-      }
+      input: 'index.html',
+      output: { inlineDynamicImports: true }
     }
   }
 });

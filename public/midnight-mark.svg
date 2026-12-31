@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Midnight — horizon clock emblem</title>
+  <desc id="desc">A champagne-gold transition star marks twelve above a finely ruled midnight horizon, held in a warm-silver clock dial.</desc>
+  <g fill="none" stroke="#d8d1c5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M77.92 23.2A45 45 0 1 1 50.08 23.2" stroke-width="2.2"/>
+    <path d="M28 66h7m58 0h7M64 105v6M34.2 36.2l4.2 4.2m55.4-4.2-4.2 4.2m-55.4 51.6 4.2-4.2m55.4 4.2-4.2-4.2" stroke-width="1.5"/>
+    <path d="M38 66h18m16 0h18" stroke="#c8a96a" stroke-width="2.2"/>
+    <path d="M64 37v26" stroke="#c8a96a" stroke-width="1.8"/>
+    <path d="M49 83h9m12 0h9" stroke="#d8d1c5" stroke-width="1.35" opacity=".76"/>
+  </g>
+  <path d="M64 14l3.1 8 7.9 3-7.9 3-3.1 8-3.1-8-7.9-3 7.9-3z" fill="#c8a96a"/>
+  <circle cx="64" cy="66" r="3.25" fill="#c8a96a"/>
+</svg>
