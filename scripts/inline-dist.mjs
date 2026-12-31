@@ -1,7 +1,6 @@
-// Post-build step: fold every referenced CSS/JS chunk into its HTML page so each
-// built page is fully self-contained. This keeps the site working everywhere the
-// HTML can be opened: dev previews, file:// double-click, and static hosts that
-// may not serve the sibling asset files. Run automatically after `vite build`.
+// Post-build step: fold referenced CSS and JavaScript into each HTML page. The
+// SVG brand mark and favicon remain sibling static assets in dist/. Run
+// automatically after `vite build`.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -10,8 +9,8 @@ const asset = (href) => path.join(dist, href.replace(/^\.\//, ''));
 const isModuleTag = (attrs) => /type\s*=\s*["']module["']/.test(attrs);
 // Files whose contents we fold into a page become unreferenced and can be
 // deleted afterwards. This set is the ONLY thing the prune step removes:
-// runtime assets the tree fetches by building paths at runtime (models,
-// textures, wasm, HDRIs) are never inlined, so they can never be pruned.
+// assets loaded by runtime URL (if introduced later) are never inlined, so
+// they can never be pruned.
 const inlinedAssets = new Set();
 
 function chunkGraph(href, seen = new Map()) {
@@ -67,7 +66,11 @@ for (const file of fs.readdirSync(dist).filter((f) => f.endsWith('.html'))) {
     if (!isModuleTag(attrs)) return match;
     const file2 = asset(href);
     if (!fs.existsSync(file2)) return match;
-    return `<script type="module">\n${bundleChunks(href)}\n</script>`;
+    const bundled = bundleChunks(href);
+    if (/(?:^|\n)\s*import(?:\s|["'{*])/m.test(bundled)) {
+      throw new Error(`Refusing to inline ${file}: JavaScript still has module imports after bundling.`);
+    }
+    return `<script type="module">\n${bundled}\n</script>`;
   });
 
   if (html !== original) {
@@ -83,9 +86,8 @@ for (const file of fs.readdirSync(dist).filter((f) => f.endsWith('.html'))) {
 fs.writeFileSync(path.join(dist, '.nojekyll'), '');
 
 // Prune exactly the chunk/CSS files that were folded into the pages. Runtime
-// assets (models, textures, HDRIs, wasm, anything a loader fetches later) are
-// never touched — their references are built at runtime and cannot be trusted
-// to a text scan.
+// assets (anything a loader fetches later) are never touched — their
+// references are built at runtime and cannot be trusted to a text scan.
 for (const href of inlinedAssets) {
   const file = path.join(dist, href);
   if (fs.existsSync(file) && fs.statSync(file).isFile()) {

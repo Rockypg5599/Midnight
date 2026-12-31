@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b13">
+  <meta name="description" content="Install Midnight SceneSync Companion through Tampermonkey's normal review and confirmation flow.">
+  <link rel="icon" type="image/svg+xml" href="../midnight-mark.svg">
+  <link rel="stylesheet" href="./install.css">
+  <script defer src="./install.js"></script>
+  <title>Install SceneSync Companion — Midnight</title>
+</head>
+<body>
+  <div class="portal-atmosphere" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="portal-header">
+    <a class="portal-brand" href="../" aria-label="Midnight home">
+      <img src="../midnight-mark.svg" alt="" width="38" height="38">
+      <span>MIDNIGHT</span>
+      <i aria-hidden="true"></i>
+      <small>SCENESYNC COMPANION</small>
+    </a>
+    <a class="portal-return" href="../#scenesync-view">Return to Midnight <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="portal-main">
+    <section class="portal-hero" aria-labelledby="portal-title">
+      <p class="eyebrow"><span></span>THE MANUAL-FIRST COMPANION</p>
+      <h1 id="portal-title">A moment closer.<br><em>Never out of your hands.</em></h1>
+      <p class="portal-lead">SceneSync Companion keeps a read-only view of your scene timing beside a supported streaming page. You stay in control: it never presses play, seeks, or handles DRM. For local testing, open Midnight and the streaming tab in the same browser profile; local 127.0.0.1 and localhost origins are supported.</p>
+
+      <div class="install-card">
+        <div class="install-card__version">
+          <span class="version-mark" aria-hidden="true">✳</span>
+          <div><strong>Midnight SceneSync Companion</strong><small>Userscript · v1.2.1</small></div>
+        </div>
+        <a class="install-button" href="./midnight-scenesync.user.js" aria-describedby="install-disclaimer">
+          <span class="install-button__icon" aria-hidden="true">↓</span>
+          <span>INSTALL FOR TAMPERMONKEY</span>
+          <span class="install-button__arrow" aria-hidden="true">↗</span>
+        </a>
+        <p id="install-disclaimer" class="install-disclaimer">Opens the hosted <code>.user.js</code> in your browser. Tampermonkey handles the review and asks you to confirm—nothing is installed silently.</p>
+        <div class="source-links">
+          <a href="./midnight-scenesync.user.js" target="_blank" rel="noopener">View userscript source</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/Rockypg5599/Midnight/blob/main/public/scripts/midnight-scenesync.user.js" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+          <span aria-hidden="true">·</span>
+          <a href="./midnight-scenesync.meta.js" target="_blank" rel="noopener">Update metadata</a>
+        </div>
+      </div>
+
+      <div class="trust-row" aria-label="Userscript details">
+        <span><i aria-hidden="true"></i>No extra userscript permissions</span>
+        <span><i aria-hidden="true"></i>Only listed streaming sites</span>
+        <span><i aria-hidden="true"></i>No backend or browsing history</span>
+      </div>
+    </section>
+
+    <section class="portal-section" aria-labelledby="steps-title">
+      <div class="section-heading"><p class="eyebrow">A CLEAR, EXPLICIT INSTALL</p><h2 id="steps-title">You decide at every step.</h2></div>
+      <ol class="install-steps">
+        <li><span class="step-number">01</span><div><h3>Install Tampermonkey</h3><p>Use the official userscript manager for your browser and enable it for your streaming site.</p></div></li>
+        <li><span class="step-number">02</span><div><h3>Review the script</h3><p>Choose <strong>Install for Tampermonkey</strong>. Your manager opens the source and scoped site matches for inspection.</p></div></li>
+        <li><span class="step-number">03</span><div><h3>Confirm in Tampermonkey</h3><p>Read the script and its metadata, then confirm installation in the manager. The manager controls any future update prompts.</p></div></li>
+        <li><span class="step-number">04</span><div><h3>Return to Midnight</h3><p>Calculate your timing, choose a streaming service, then select <strong>Export to SceneSync Companion</strong>. In the companion tab, Test shows a manual seek point five seconds before the cue; Calculate shows when to press Play.</p></div></li>
+      </ol>
+      <p class="browser-note"><span aria-hidden="true">◎</span> Tampermonkey is available for Chrome, Edge, Firefox, Safari, and Opera. Availability and site-access settings depend on your browser and manager version. <a href="https://www.tampermonkey.net/faq.php?locale=en&q=Q406" target="_blank" rel="noopener noreferrer">Check Tampermonkey browser support ↗</a></p>
+    </section>
+
+    <section class="connection-card" aria-labelledby="connection-title">
+      <div class="connection-copy">
+        <p class="eyebrow">A LIVE REPLY, NOT AN ASSUMPTION</p>
+        <h2 id="connection-title">Check the connection.</h2>
+        <p>This opens Disney+ in a new tab and sends a one-time, nonce-based hello. A matching reply means the companion is running on that page. It does not check whether Tampermonkey is installed, and it sends no scene or player data.</p>
+      </div>
+      <div class="connection-test">
+        <button id="test-connection" type="button" class="test-button">TEST CONNECTION ON DISNEY+ <span aria-hidden="true">↗</span></button>
+        <p id="connection-status" class="connection-status" role="status" aria-live="polite">No connection test yet. Manual SceneSync timing works without the companion.</p>
+      </div>
+    </section>
+
+    <section class="portal-section portal-privacy" aria-labelledby="privacy-title">
+      <div class="section-heading"><p class="eyebrow">SMALL BY DESIGN</p><h2 id="privacy-title">What it can—and cannot—do.</h2></div>
+      <div class="privacy-grid">
+        <article><span class="privacy-icon" aria-hidden="true">01</span><h3>Read-only player state</h3><p>On supported pages it reads the visible video’s current position, duration, and paused state. No controls or seeking are used.</p></article>
+        <article><span class="privacy-icon" aria-hidden="true">02</span><h3>Scoped access</h3><p>Runs only on Disney+, Netflix, Prime Video, Amazon Video, Max, and Hulu URL patterns declared in its metadata. It requests <code>@grant none</code>.</p></article>
+        <article><span class="privacy-icon" aria-hidden="true">03</span><h3>No collection</h3><p>No browsing history, account details, credentials, analytics, or backend. Status stays between the streaming tab and its Midnight opener.</p></article>
+      </div>
+    </section>
+
+    <aside class="manual-card" aria-labelledby="manual-title">
+      <span class="manual-symbol" aria-hidden="true">↗</span>
+      <div><p class="eyebrow">THE FALLBACK IS ALWAYS THERE</p><h2 id="manual-title">Prefer no companion?</h2><p>Use Midnight’s on-page countdown and start playback yourself. If a connection test gets no reply, check that the script is enabled for the streaming site, reload that tab, or continue manually.</p></div>
+      <a href="../#scenesync-view">Open SceneSync <span aria-hidden="true">→</span></a>
+    </aside>
+  </main>
+
+  <footer class="portal-footer"><a class="footer-mark" href="../" aria-label="Midnight home">M.</a><span>Manual by design. In sync by choice.</span><a href="https://github.com/Rockypg5599/Midnight" target="_blank" rel="noopener noreferrer">Open-source project ↗</a></footer>
+</body>
+</html>

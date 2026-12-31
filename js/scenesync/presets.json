@@ -1,0 +1,801 @@
+{
+  "schemaVersion": 1,
+  "description": "Provided elapsed timestamps are community-submitted and not independently verified; blank timestamps need verification. Confirm the exact streaming edition before scheduling.",
+  "presets": [
+    {
+      "id": "avengers-endgame-portals",
+      "movie": "Avengers: Endgame",
+      "year": 2019,
+      "scene": "Avengers Assemble",
+      "category": "epic-moments",
+      "description": "The heroes return through portals and assemble for the final battle.",
+      "spoiler": true,
+      "editions": [
+        {
+          "id": "avengers-endgame-portals-theatrical",
+          "name": "Theatrical",
+          "timestamp": "02:18:26",
+          "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+          "verificationStatus": "Community submitted"
+        }
+      ],
+      "genre": "Marvel",
+      "featured": true,
+      "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+      "verificationStatus": "Community submitted",
+      "streamingEdition": "Theatrical"
+    },
+    {
+      "id": "avengers-endgame-i-am-iron-man",
+      "movie": "Avengers: Endgame",
+      "year": 2019,
+      "scene": "Tony Stark's final snap",
+      "category": "epic-moments",
+      "description": "Tony Stark makes his final stand against Thanos and the Infinity Stones.",
+      "spoiler": true,
+      "editions": [
+        {
+          "id": "avengers-endgame-i-am-iron-man-theatrical",
+          "name": "Theatrical",
+          "timestamp": "02:30:30",
+          "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+          "verificationStatus": "Community submitted"
+        }
+      ],
+      "genre": "Marvel",
+      "featured": true,
+      "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+      "verificationStatus": "Community submitted",
+      "streamingEdition": "Theatrical"
+    },
+    {
+      "id": "avengers-infinity-war-snap",
+      "movie": "Avengers: Infinity War",
+      "year": 2018,
+      "scene": "Thanos snap",
+      "category": "epic-moments",
+      "description": "Thanos completes the Infinity Gauntlet and the cost of his victory becomes clear.",
+      "spoiler": true,
+      "editions": [
+        {
+          "id": "avengers-infinity-war-snap-theatrical",
+          "name": "Theatrical",
+          "timestamp": "02:11:08",
+          "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+          "verificationStatus": "Community submitted"
+        }
+      ],
+      "genre": "Marvel",
+      "featured": false,
+      "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+      "verificationStatus": "Community submitted",
+      "streamingEdition": "Theatrical"
+    },
+    {
+      "id": "the-avengers-assemble",
+      "movie": "The Avengers",
+      "year": 2012,
+      "scene": "The Avengers rally in New York",
+      "category": "cinema-classics",
+      "description": "The heroes unite in the battle for New York as the team finally comes together.",
+      "spoiler": true,
+      "editions": [
+        {
+          "id": "the-avengers-assemble-theatrical",
+          "name": "Theatrical",
+          "timestamp": null,
+          "timestampStatus": "unverified",
+          "timestampSource": "No source supplied; verify against the selected release before use.",
+          "verificationStatus": "Needs verification"
+        }
+      ],
+      "genre": "Drama",
+      "featured": false,
+      "timestampSource": "No source supplied; verify against the selected release before use.",
+      "verificationStatus": "Needs verification",
+      "streamingEdition": "Theatrical"
+    },
+    {
+      "id": "lotr-fellowship-and-so-it-begins",
+      "movie": "The Lord of the Rings: The Fellowship of the Ring",
+      "year": 2001,
+      "scene": "“And so it begins”",
+      "category": "epic-moments",
+      "description": "The Fellowship sets out from Rivendell on the perilous journey to destroy the One Ring.",
+      "spoiler": true,
+      "editions": [
+        {
+          "id": "lotr-fellowship-and-so-it-begins-theatrical",
+          "name": "Theatrical",
+          "timestamp": null,
+          "timestampSource": "No source supplied; verify against the selected release before use.",
+          "verificationStatus": "Needs verification"
+        },
+        {
+          "id": "lotr-fellowship-and-so-it-begins-extended",
+          "name": "Extended Edition",
+          "timestamp": null,
+          "timestampSource": "No source supplied; verify against the selected release before use.",
+          "verificationStatus": "Needs verification"
+        }
+      ],
+      "genre": "The Lord of the Rings",
+      "featured": false,
+      "timestampSource": "No source supplied; verify against the selected release before use.",
+      "verificationStatus": "Needs verification",
+      "streamingEdition": "Theatrical"
+    },
+    {
+      "id": "lotr-fellowship-council-of-elrond",
+      "movie": "The Lord of the Rings: The Fellowship of the Ring",
+      "year": 2001,
+      "scene": "The Council of Elrond",
+      "category": "epic-moments",
+      "description": "Representatives of Middle-earth debate what must be done with the One Ring.",
+      "spoiler": true,
+      "badge": "A NEW JOURNEY",
+      "editions": [
+        {
+          "id": "lotr-fellowship-council-of-elrond-theatrical",
+          "name": "Theatrical",
+          "timestamp": null,
+          "timestampStatus": "unverified",
+          "timestampSource": "No source supplied; verify against the selected release before use.",
+          "verificationStatus": "Needs verification"
+        },
+        {
+          "id": "lotr-fellowship-council-of-elrond-extended",
+          "name": "Extended Edition",
+          "timestamp": null,
+          "timestampStatus": "unverified",
+          "timestampSource": "No source supplied; verify against the selected release before use.",
+          "verificationStatus": "Needs verification"
+        }
+      ],
+      "genre": "Adventure",
+      "featured": false,
+      "timestampSource": "No source supplied; verify against the selected release before use.",
+      "verificationStatus": "Needs verification",
+      "streamingEdition": "Theatrical"
+    },
+    {
+      "id": "lotr-return-king-you-bow-to-no-one",
+      "movie": "The Lord of the Rings: The Return of the King",
+      "year": 2003,
+      "scene": "Celebration: “You bow to no one”",
+      "category": "epic-moments",
+      "description": "Aragorn honors the four hobbits after the people of Gondor bow before them.",
+      "spoiler": true,
+      "badge": "THE FINAL JOURNEY",
+      "editions": [
+        {
+          "id": "lotr-return-king-you-bow-to-no-one-theatrical",
+          "name": "Theatrical",
+          "timestamp": null,
+          "timestampSource": "No source supplied; verify against the selected release.",
+          "verificationStatus": "Needs verification",
+          "timestampStatus": "unverified"
+        },
+        {
+          "id": "lotr-return-king-you-bow-to-no-one-extended",
+          "name": "Extended Edition",
+          "timestamp": null,
+          "timestampSource": "No source supplied; verify against the selected release.",
+          "verificationStatus": "Needs verification",
+          "timestampStatus": "unverified"
+        }
+      ],
+      "genre": "The Lord of the Rings",
+      "featured": false,
+      "timestampSource": "No source supplied; verify against the selected release before use.",
+      "verificationStatus": "Needs verification",
+      "streamingEdition": "Theatrical"
+    },
+    {
+      "id": "interstellar-docking",
+      "movie": "Interstellar",
+      "year": 2014,
+      "scene": "Cooper docks with the spinning Endurance",
+      "category": "time-space",
+      "description": "Cooper attempts a high-stakes docking maneuver while the Endurance spins out of control.",
+      "spoiler": true,
+      "editions": [
+        {
+          "id": "interstellar-docking-theatrical",
+          "name": "Theatrical",
+          "timestamp": null,
+          "timestampStatus": "unverified",
+          "timestampSource": "No source supplied; verify against the selected release before use.",
+          "verificationStatus": "Needs verification"
+        }
+      ],
+      "genre": "Science fiction",
+      "featured": false,
+      "timestampSource": "No source supplied; verify against the selected release before use.",
+      "verificationStatus": "Needs verification",
+      "streamingEdition": "Theatrical"
+    },
+    {
+      "id": "interstellar-final-moments",
+      "movie": "Interstellar",
+      "year": 2014,
+      "scene": "Cooper reunites with Murph",
+      "category": "time-space",
+      "description": "At the end of his journey, Cooper finds Murph and learns what became of humanity.",
+      "spoiler": true,
+      "editions": [
+        {
+          "id": "interstellar-final-moments-theatrical",
+          "name": "Theatrical",
+          "timestamp": null,
+          "timestampStatus": "unverified",
+          "timestampSource": "No source supplied; verify against the selected release before use.",
+          "verificationStatus": "Needs verification"
+        }
+      ],
+      "genre": "Science fiction",
+      "featured": false,
+      "timestampSource": "No source supplied; verify against the selected release before use.",
+      "verificationStatus": "Needs verification",
+      "streamingEdition": "Theatrical"
+    },
+    {
+      "id": "inception-kick",
+      "movie": "Inception",
+      "year": 2010,
+      "scene": "The final spinning top",
+      "category": "time-space",
+      "description": "Cobb returns home as the final image leaves reality uncertain.",
+      "spoiler": true,
+      "editions": [
+        {
+          "id": "inception-kick-theatrical",
+          "name": "Theatrical",
+          "timestamp": null,
+          "timestampStatus": "unverified",
+          "timestampSource": "No source supplied; verify against the selected release before use.",
+          "verificationStatus": "Needs verification"
+        }
+      ],
+      "genre": "Science fiction",
+      "featured": false,
+      "timestampSource": "No source supplied; verify against the selected release before use.",
+      "verificationStatus": "Needs verification",
+      "streamingEdition": "Theatrical"
+    },
+    {
+      "id": "back-to-the-future-clock-tower",
+      "movie": "Back to the Future",
+      "year": 1985,
+      "scene": "The clock tower lightning strike",
+      "category": "time-space",
+      "description": "Marty and Doc race to harness the lightning strike and send Marty back to 1985.",
+      "spoiler": true,
+      "editions": [
+        {
+          "id": "back-to-the-future-clock-tower-theatrical",
+          "name": "Theatrical",
+          "timestamp": null,
+          "timestampStatus": "unverified",
+          "timestampSource": "No source supplied; verify against the selected release before use.",
+          "verificationStatus": "Needs verification"
+        }
+      ],
+      "genre": "Science fiction",
+      "featured": false,
+      "timestampSource": "No source supplied; verify against the selected release before use.",
+      "verificationStatus": "Needs verification",
+      "streamingEdition": "Theatrical"
+    },
+    {
+      "id": "star-wars-a-new-hope-trench-run",
+      "movie": "Star Wars: Episode IV – A New Hope",
+      "year": 1977,
+      "scene": "The trench run",
+      "category": "cinema-classics",
+      "description": "Luke trusts the Force during the Rebel assault on the Death Star.",
+      "spoiler": true,
+      "editions": [
+        {
+          "id": "star-wars-a-new-hope-trench-run-theatrical",
+          "name": "Theatrical",
+          "timestamp": null,
+          "timestampStatus": "unverified",
+          "timestampSource": "No source supplied; verify against the selected release before use.",
+          "verificationStatus": "Needs verification"
+        }
+      ],
+      "genre": "Drama",
+      "featured": false,
+      "timestampSource": "No source supplied; verify against the selected release before use.",
+      "verificationStatus": "Needs verification",
+      "streamingEdition": "Theatrical"
+    },
+    {
+      "id": "jurassic-park-first-dinosaur",
+      "movie": "Jurassic Park",
+      "year": 1993,
+      "scene": "The first dinosaur reveal",
+      "category": "cinema-classics",
+      "description": "The visitors see living dinosaurs for the first time on Isla Nublar.",
+      "spoiler": false,
+      "editions": [
+        {
+          "id": "jurassic-park-first-dinosaur-theatrical",
+          "name": "Theatrical",
+          "timestamp": null,
+          "timestampStatus": "unverified",
+          "timestampSource": "No source supplied; verify against the selected release before use.",
+          "verificationStatus": "Needs verification"
+        }
+      ],
+      "genre": "Drama",
+      "featured": false,
+      "timestampSource": "No source supplied; verify against the selected release before use.",
+      "verificationStatus": "Needs verification",
+      "streamingEdition": "Theatrical"
+    },
+    {
+      "id": "the-dark-knight-pencils",
+      "movie": "The Dark Knight",
+      "year": 2008,
+      "scene": "The Joker's pencil trick",
+      "category": "cinema-classics",
+      "description": "The Joker introduces himself to Gotham's crime bosses in a chilling demonstration.",
+      "spoiler": true,
+      "editions": [
+        {
+          "id": "the-dark-knight-pencils-theatrical",
+          "name": "Theatrical",
+          "timestamp": null,
+          "timestampStatus": "unverified",
+          "timestampSource": "No source supplied; verify against the selected release before use.",
+          "verificationStatus": "Needs verification"
+        }
+      ],
+      "genre": "Drama",
+      "featured": false,
+      "timestampSource": "No source supplied; verify against the selected release before use.",
+      "verificationStatus": "Needs verification",
+      "streamingEdition": "Theatrical"
+    },
+    {
+      "id": "spider-man-no-way-home-three-spider-men",
+      "movie": "Spider-Man: No Way Home",
+      "year": 2021,
+      "scene": "The three Spider-Men meet",
+      "category": "epic-moments",
+      "description": "Peter Parker encounters two other Spider-Men from across the multiverse.",
+      "spoiler": true,
+      "editions": [
+        {
+          "id": "spider-man-no-way-home-three-spider-men-theatrical",
+          "name": "Theatrical",
+          "timestamp": null,
+          "timestampStatus": "unverified",
+          "timestampSource": "No source supplied; verify against the selected release before use.",
+          "verificationStatus": "Needs verification"
+        }
+      ],
+      "genre": "Adventure",
+      "featured": false,
+      "timestampSource": "No source supplied; verify against the selected release before use.",
+      "verificationStatus": "Needs verification",
+      "streamingEdition": "Theatrical"
+    },
+    {
+      "id": "guardians-of-the-galaxy-ronan-defeat",
+      "movie": "Guardians of the Galaxy",
+      "year": 2014,
+      "scene": "Ronan's defeat",
+      "category": "epic-moments",
+      "genre": "Marvel",
+      "description": "The Guardians unite against Ronan and the Power Stone.",
+      "spoiler": true,
+      "featured": false,
+      "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+      "verificationStatus": "Community submitted",
+      "streamingEdition": "Edition unspecified",
+      "editions": [
+        {
+          "id": "guardians-of-the-galaxy-ronan-defeat-edition-unspecified",
+          "name": "Edition unspecified",
+          "timestamp": "01:44:46",
+          "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+          "verificationStatus": "Community submitted"
+        }
+      ]
+    },
+    {
+      "id": "revenge-of-the-sith-hello-there",
+      "movie": "Star Wars: Episode III – Revenge of the Sith",
+      "year": 2005,
+      "scene": "Obi-Wan says “Hello there!”",
+      "category": "cinema-classics",
+      "genre": "Star Wars",
+      "description": "Obi-Wan greets General Grievous during the rescue mission.",
+      "spoiler": true,
+      "featured": false,
+      "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+      "verificationStatus": "Community submitted",
+      "streamingEdition": "Edition unspecified",
+      "editions": [
+        {
+          "id": "revenge-of-the-sith-hello-there-edition-unspecified",
+          "name": "Edition unspecified",
+          "timestamp": "00:57:35",
+          "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+          "verificationStatus": "Community submitted"
+        }
+      ]
+    },
+    {
+      "id": "a-new-hope-death-star",
+      "movie": "Star Wars: Episode IV – A New Hope",
+      "year": 1977,
+      "scene": "Death Star destruction",
+      "category": "cinema-classics",
+      "genre": "Star Wars",
+      "description": "The Rebels make their final attack run on the Death Star.",
+      "spoiler": true,
+      "featured": false,
+      "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+      "verificationStatus": "Community submitted",
+      "streamingEdition": "Edition unspecified",
+      "editions": [
+        {
+          "id": "a-new-hope-death-star-edition-unspecified",
+          "name": "Edition unspecified",
+          "timestamp": "01:57:17",
+          "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+          "verificationStatus": "Community submitted"
+        }
+      ]
+    },
+    {
+      "id": "return-of-the-jedi-endor-celebration",
+      "movie": "Star Wars: Episode VI – Return of the Jedi",
+      "year": 1983,
+      "scene": "Endor celebration",
+      "category": "cinema-classics",
+      "genre": "Star Wars",
+      "description": "The celebration follows the fall of the Empire.",
+      "spoiler": true,
+      "featured": false,
+      "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+      "verificationStatus": "Community submitted",
+      "streamingEdition": "Edition unspecified",
+      "editions": [
+        {
+          "id": "return-of-the-jedi-endor-celebration-edition-unspecified",
+          "name": "Edition unspecified",
+          "timestamp": "02:05:29",
+          "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+          "verificationStatus": "Community submitted"
+        }
+      ]
+    },
+    {
+      "id": "lotr-fellowship-you-shall-not-pass",
+      "movie": "The Lord of the Rings: The Fellowship of the Ring",
+      "year": 2001,
+      "scene": "“You shall not pass!”",
+      "category": "epic-moments",
+      "genre": "The Lord of the Rings",
+      "description": "Gandalf faces the Balrog on the Bridge of Khazad-dûm.",
+      "spoiler": true,
+      "featured": false,
+      "timestampSource": "No source supplied; verify against the selected release before use.",
+      "verificationStatus": "Needs verification",
+      "streamingEdition": "Edition unspecified",
+      "editions": [
+        {
+          "id": "lotr-fellowship-you-shall-not-pass-edition-unspecified",
+          "name": "Edition unspecified",
+          "timestamp": null,
+          "timestampSource": "No source supplied; verify against the selected release before use.",
+          "verificationStatus": "Needs verification"
+        }
+      ]
+    },
+    {
+      "id": "the-great-gatsby-toast",
+      "movie": "The Great Gatsby",
+      "year": 2013,
+      "scene": "Gatsby's toast",
+      "category": "cinema-classics",
+      "genre": "Drama",
+      "description": "A toast at one of Gatsby’s lavish gatherings.",
+      "spoiler": true,
+      "featured": true,
+      "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+      "verificationStatus": "Community submitted",
+      "streamingEdition": "Edition unspecified",
+      "editions": [
+        {
+          "id": "the-great-gatsby-toast-edition-unspecified",
+          "name": "Edition unspecified",
+          "timestamp": "00:30:03",
+          "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+          "verificationStatus": "Community submitted"
+        }
+      ]
+    },
+    {
+      "id": "when-harry-met-sally-new-year",
+      "movie": "When Harry Met Sally...",
+      "year": 1989,
+      "scene": "New Year’s Eve declaration",
+      "category": "cinema-classics",
+      "genre": "Romance",
+      "description": "Harry finds Sally at the New Year’s Eve party.",
+      "spoiler": true,
+      "featured": false,
+      "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+      "verificationStatus": "Community submitted",
+      "streamingEdition": "Edition unspecified",
+      "editions": [
+        {
+          "id": "when-harry-met-sally-new-year-edition-unspecified",
+          "name": "Edition unspecified",
+          "timestamp": "01:29:33",
+          "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+          "verificationStatus": "Community submitted"
+        }
+      ]
+    },
+    {
+      "id": "rocky-steps-fists",
+      "movie": "Rocky",
+      "year": 1976,
+      "scene": "Rocky raises his fists on the steps",
+      "category": "cinema-classics",
+      "genre": "Drama",
+      "description": "Rocky reaches the top of the Philadelphia Museum of Art steps.",
+      "spoiler": true,
+      "featured": false,
+      "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+      "verificationStatus": "Community submitted",
+      "streamingEdition": "Edition unspecified",
+      "editions": [
+        {
+          "id": "rocky-steps-fists-edition-unspecified",
+          "name": "Edition unspecified",
+          "timestamp": "01:29:18",
+          "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+          "verificationStatus": "Community submitted"
+        }
+      ]
+    },
+    {
+      "id": "the-incredibles-final-scene",
+      "movie": "The Incredibles",
+      "year": 2004,
+      "scene": "Final scene",
+      "category": "cinema-classics",
+      "genre": "Animation",
+      "description": "The Parr family faces a new threat together.",
+      "spoiler": true,
+      "featured": false,
+      "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+      "verificationStatus": "Community submitted",
+      "streamingEdition": "Edition unspecified",
+      "editions": [
+        {
+          "id": "the-incredibles-final-scene-edition-unspecified",
+          "name": "Edition unspecified",
+          "timestamp": "01:45:08",
+          "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+          "verificationStatus": "Community submitted"
+        }
+      ]
+    },
+    {
+      "id": "forrest-gump-new-year-party",
+      "movie": "Forrest Gump",
+      "year": 1994,
+      "scene": "New Year’s Eve party",
+      "category": "cinema-classics",
+      "genre": "Drama",
+      "description": "Forrest and Lieutenant Dan celebrate New Year’s Eve.",
+      "spoiler": true,
+      "featured": false,
+      "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+      "verificationStatus": "Community submitted",
+      "streamingEdition": "Edition unspecified",
+      "editions": [
+        {
+          "id": "forrest-gump-new-year-party-edition-unspecified",
+          "name": "Edition unspecified",
+          "timestamp": "01:21:05",
+          "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+          "verificationStatus": "Community submitted"
+        }
+      ]
+    },
+    {
+      "id": "cinderella-animated-midnight",
+      "movie": "Cinderella (animated)",
+      "year": 1950,
+      "scene": "The clock strikes midnight",
+      "category": "cinema-classics",
+      "genre": "Animation",
+      "description": "The enchanted evening reaches its midnight deadline.",
+      "spoiler": true,
+      "featured": false,
+      "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+      "verificationStatus": "Community submitted",
+      "streamingEdition": "Edition unspecified",
+      "editions": [
+        {
+          "id": "cinderella-animated-midnight-edition-unspecified",
+          "name": "Edition unspecified",
+          "timestamp": "00:54:26",
+          "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+          "verificationStatus": "Community submitted"
+        }
+      ]
+    },
+    {
+      "id": "cinderella-live-action-transformation",
+      "movie": "Cinderella (live action)",
+      "year": 2015,
+      "scene": "Midnight transformation",
+      "category": "cinema-classics",
+      "genre": "Fantasy",
+      "description": "The magic begins to fade as midnight arrives.",
+      "spoiler": true,
+      "featured": false,
+      "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+      "verificationStatus": "Community submitted",
+      "streamingEdition": "Edition unspecified",
+      "editions": [
+        {
+          "id": "cinderella-live-action-transformation-edition-unspecified",
+          "name": "Edition unspecified",
+          "timestamp": "01:11:12",
+          "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+          "verificationStatus": "Community submitted"
+        }
+      ]
+    },
+    {
+      "id": "beauty-and-the-beast-transformation",
+      "movie": "Beauty and the Beast",
+      "year": 1991,
+      "scene": "Transformation",
+      "category": "cinema-classics",
+      "genre": "Animation",
+      "description": "The curse’s final moments transform the Beast and the castle.",
+      "spoiler": true,
+      "featured": false,
+      "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+      "verificationStatus": "Community submitted",
+      "streamingEdition": "Edition unspecified",
+      "editions": [
+        {
+          "id": "beauty-and-the-beast-transformation-edition-unspecified",
+          "name": "Edition unspecified",
+          "timestamp": "01:17:12",
+          "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+          "verificationStatus": "Community submitted"
+        }
+      ]
+    },
+    {
+      "id": "wicked-defying-gravity",
+      "movie": "Wicked",
+      "year": 2024,
+      "scene": "“Defying Gravity” climax",
+      "category": "epic-moments",
+      "genre": "Musical",
+      "description": "Elphaba makes her escape during the musical’s climactic number.",
+      "spoiler": true,
+      "featured": false,
+      "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+      "verificationStatus": "Community submitted",
+      "streamingEdition": "Edition unspecified",
+      "editions": [
+        {
+          "id": "wicked-defying-gravity-edition-unspecified",
+          "name": "Edition unspecified",
+          "timestamp": "02:30:19",
+          "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+          "verificationStatus": "Community submitted"
+        }
+      ]
+    },
+    {
+      "id": "trading-places-new-year",
+      "movie": "Trading Places",
+      "year": 1983,
+      "scene": "New Year celebration",
+      "category": "cinema-classics",
+      "genre": "Comedy",
+      "description": "The story turns during a New Year’s celebration.",
+      "spoiler": true,
+      "featured": false,
+      "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+      "verificationStatus": "Community submitted",
+      "streamingEdition": "Edition unspecified",
+      "editions": [
+        {
+          "id": "trading-places-new-year-edition-unspecified",
+          "name": "Edition unspecified",
+          "timestamp": "01:28:54",
+          "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+          "verificationStatus": "Community submitted"
+        }
+      ]
+    },
+    {
+      "id": "the-apartment-new-year-finale",
+      "movie": "The Apartment",
+      "year": 1960,
+      "scene": "New Year’s Eve finale",
+      "category": "cinema-classics",
+      "genre": "Romance",
+      "description": "The film reaches its final scene on New Year’s Eve.",
+      "spoiler": true,
+      "featured": true,
+      "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+      "verificationStatus": "Community submitted",
+      "streamingEdition": "Edition unspecified",
+      "editions": [
+        {
+          "id": "the-apartment-new-year-finale-edition-unspecified",
+          "name": "Edition unspecified",
+          "timestamp": "02:02:00",
+          "timestampSource": "Community timestamp supplied in the SceneSync feature request; not independently verified.",
+          "verificationStatus": "Community submitted"
+        }
+      ]
+    },
+    {
+      "id": "the-spongebob-squarepants-movie-goofy-goober-rock",
+      "movie": "The SpongeBob SquarePants Movie",
+      "year": 2004,
+      "scene": "Goofy Goober Rock",
+      "category": "cinema-classics",
+      "genre": "Animation",
+      "description": "SpongeBob takes the stage for Goofy Goober Rock.",
+      "spoiler": true,
+      "featured": false,
+      "timestampSource": "No source supplied; verify against the selected release before use.",
+      "verificationStatus": "Needs verification",
+      "streamingEdition": "Edition unspecified",
+      "editions": [
+        {
+          "id": "the-spongebob-squarepants-movie-goofy-goober-rock-edition-unspecified",
+          "name": "Edition unspecified",
+          "timestamp": null,
+          "timestampSource": "No source supplied; verify against the selected release before use.",
+          "verificationStatus": "Needs verification"
+        }
+      ]
+    },
+    {
+      "id": "ghostbusters-ii-new-year-finale",
+      "movie": "Ghostbusters II",
+      "year": 1989,
+      "scene": "New Year-related finale",
+      "category": "cinema-classics",
+      "genre": "Comedy",
+      "description": "The Ghostbusters confront the final threat as New Year arrives.",
+      "spoiler": true,
+      "featured": false,
+      "timestampSource": "No source supplied; verify against the selected release before use.",
+      "verificationStatus": "Needs verification",
+      "streamingEdition": "Edition unspecified",
+      "editions": [
+        {
+          "id": "ghostbusters-ii-new-year-finale-edition-unspecified",
+          "name": "Edition unspecified",
+          "timestamp": null,
+          "timestampSource": "No source supplied; verify against the selected release before use.",
+          "verificationStatus": "Needs verification"
+        }
+      ]
+    }
+  ]
+}

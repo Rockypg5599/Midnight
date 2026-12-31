@@ -1,0 +1,97 @@
+/*
+ * Midnight brand foundation
+ * Palette tokens: near-black/navy surfaces, champagne-gold accents, silver
+ * secondary detail, warm-white text, and muted supporting copy.
+ * Type tokens: cinematic system serif, modern system sans, and tabular mono.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --night-ink: #080b10;      /* deepest near-black */
+  --night: #0d131c;          /* midnight navy */
+  --night-raised: #171f2a;   /* lifted panels and controls */
+
+  /* Brand accents and text */
+  --gold: #c9a96e;           /* champagne gold */
+  --gold-light: #e6d3a4;     /* brighter gold for emphasis */
+  --silver: #aeb8c4;         /* cool, restrained secondary accent */
+  --warm-white: #f4f0e8;     /* primary text */
+  --muted: #929ba8;          /* supporting copy */
+
+  /* System-first stacks; no remote font dependency */
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --sans: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  accent-color: var(--gold);
+  background-color: var(--night-ink);
+  color: var(--warm-white);
+  font-family: var(--sans);
+  font-synthesis: none;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+html {
+  min-height: 100%;
+  background-color: var(--night-ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--night-ink);
+  color: var(--warm-white);
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--serif);
+  font-weight: 500;
+}
+
+::selection {
+  background-color: var(--gold);
+  color: var(--night-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

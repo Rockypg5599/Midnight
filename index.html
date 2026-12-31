@@ -1,159 +1,291 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07111e">
-  <meta name="description" content="A little winter magic, counting down to Christmas with Everfrost.">
-  <meta property="og:title" content="Everfrost — A little closer to Christmas">
-  <meta property="og:description" content="A snowy, candlelit countdown to Christmas morning, with gentle music and winter ambience.">
+  <meta name="theme-color" content="#060914">
+  <meta name="description" content="Midnight — a new year, a new beginning. Join the final moments of 2026 and welcome 2027.">
+  <meta property="og:title" content="Midnight — A new year. A new beginning.">
+  <meta property="og:description" content="Every second brings a new beginning. Count down to midnight, 1 January 2027.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="./favicon.ico" sizes="any">
-  <title>Everfrost — A little closer to Christmas</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Non-blocking font CSS: first paint uses the system fallbacks, then the
-       display=swap fonts arrive. Same fonts, same look, faster first render. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans&family=Playfair+Display:ital,wght@0,400;1,400&display=swap"></noscript>
-  <link rel="stylesheet" href="./css/main.css">
-  <link rel="stylesheet" href="./css/countdown.css">
-  <script type="module" src="./js/home.js"></script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <title>Midnight — A new year. A new beginning.</title>
+  <link rel="stylesheet" href="./css/midnight-brand.css">
+  <link rel="stylesheet" href="./css/midnight.css">
+  <link rel="stylesheet" href="./css/scenesync.css">
+  <script type="module" src="./js/midnight/home.js"></script>
 </head>
 <body>
-  <div class="scene" aria-hidden="true">
-    <div class="sky-glow"></div>
-    <div class="stars stars-one"></div>
-    <div class="stars stars-two"></div>
-    <div class="aurora"></div>
-    <div class="distant-lights"></div>
-    <div class="mist mist-one"></div>
-    <div class="mist mist-two"></div>
-    <div class="forest forest-far"></div>
-    <div class="forest forest-near"></div>
-    <canvas id="snow-canvas"></canvas>
-    <div class="vignette"></div>
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere__halo"></div>
+    <div class="atmosphere__stars atmosphere__stars--far"></div>
+    <div class="atmosphere__stars atmosphere__stars--near"></div>
+    <div class="atmosphere__horizon"></div>
+    <canvas id="midnight-scene" aria-label="An illuminated, animated timepiece marking the transition into 2027"></canvas>
+    <div class="atmosphere__shade"></div>
   </div>
 
   <header class="site-header">
-    <a class="wordmark" href="#home" aria-label="Everfrost home">
-      <svg class="wordmark-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M12 2l-2 2m2-2 2 2m-2 18-2-2m2 2 2-2M3.34 7l2.73.73L5.34 10.3M3.34 7l.73 2.73m16.59 7.27-2.73-.73.73-2.57m2 3.3-.73-2.73M3.34 17l.73-2.73m-.73 2.73 2.73-.73M20.66 7l-.73 2.73m.73-2.73-2.73.73"/></svg>
-      <span>everfrost</span>
+    <a class="brand" href="#home" aria-label="Midnight home">
+      <img class="brand__mark" src="./midnight-mark.svg" alt="" width="40" height="40">
+      <span class="brand__word">MIDNIGHT</span>
+      <span class="brand__divider" aria-hidden="true"></span>
+      <span class="brand__tagline">A new year. A new beginning.</span>
     </a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a class="nav-link active" href="#home" aria-current="page">Home</a>
-      <a class="nav-link" href="./tree.html">Christmas Tree</a>
-      <button class="nav-link" type="button" data-coming-soon="Discoveries">Discoveries</button>
-      <button class="nav-link" type="button" data-open-settings>Settings</button>
-      <button class="sound-toggle" type="button" id="sound-toggle" aria-pressed="false" aria-label="Turn on music and winter ambience">
-        <svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3V7l-4 3H4Z"/><path class="sound-wave" d="M15 9a5 5 0 0 1 0 6m2.5-8.5a8.5 8.5 0 0 1 0 11"/></svg>
-        <span class="sound-label">Sound off</span>
+    <div class="header-meta">
+      <a class="scenesync-nav" id="scenesync-nav" href="#scenesync-view" data-scenesync-open="true" aria-controls="scenesync-view">
+        <span class="scenesync-nav__glyph" aria-hidden="true">✳</span>
+        <span>SceneSync</span>
+      </a>
+      <span class="live-indicator" aria-hidden="true"><i></i></span>
+      <span class="header-meta__place">LONDON</span>
+      <span class="header-meta__separator" aria-hidden="true">/</span>
+      <time id="london-clock">--:--:--</time>
+      <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="Pause ambient animation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="motion-icon" d="M8 5v14m8-14v14"/></svg>
+        <span>Motion on</span>
       </button>
-    </nav>
+    </div>
   </header>
 
-  <main id="home" class="home-content">
+  <div id="scenesync-home-view" data-scenesync-home-view>
+  <main id="home" class="experience">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="eyebrow"><span class="eyebrow-rule"></span><span>A winter wonder is on its way</span><span class="eyebrow-rule"></span></div>
-      <h1 id="hero-title">Welcome to <em>Everfrost</em></h1>
-      <p class="hero-subtitle">Where the nights glow warmer, and every snowflake feels like a little bit of magic.</p>
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__line"></span>31 December 2026 <span class="eyebrow__dot">·</span> London <span class="eyebrow__line"></span></p>
+        <h1 id="hero-title"><span class="hero__title-top">THE FINAL MOMENTS</span><span class="hero__title-bottom">OF <em>2026</em></span></h1>
+        <p class="hero__subtitle">Every second brings a <em>new beginning.</em></p>
 
-      <div class="countdown-wrap" aria-label="Countdown to Christmas">
-        <div class="countdown" id="countdown" aria-live="off">
-          <div class="time-card"><span class="time-value" data-unit="days">000</span><span class="time-label">Days</span></div>
-          <span class="time-separator" aria-hidden="true">:</span>
-          <div class="time-card"><span class="time-value" data-unit="hours">00</span><span class="time-label">Hours</span></div>
-          <span class="time-separator" aria-hidden="true">:</span>
-          <div class="time-card"><span class="time-value" data-unit="minutes">00</span><span class="time-label">Minutes</span></div>
-          <span class="time-separator" aria-hidden="true">:</span>
-          <div class="time-card"><span class="time-value" data-unit="seconds">00</span><span class="time-label">Seconds</span></div>
+        <div class="countdown-wrap" role="group" aria-label="Countdown to midnight in London on 1 January 2027">
+          <div class="countdown" id="countdown">
+            <div class="time-unit"><span class="time-value" data-unit="days">000</span><span class="time-label">Days</span></div>
+            <span class="time-separator" aria-hidden="true">:</span>
+            <div class="time-unit"><span class="time-value" data-unit="hours">00</span><span class="time-label">Hours</span></div>
+            <span class="time-separator" aria-hidden="true">:</span>
+            <div class="time-unit"><span class="time-value" data-unit="minutes">00</span><span class="time-label">Minutes</span></div>
+            <span class="time-separator" aria-hidden="true">:</span>
+            <div class="time-unit"><span class="time-value" data-unit="seconds">00</span><span class="time-label">Seconds</span></div>
+          </div>
+          <p class="countdown-caption" id="countdown-caption">Until the first moment of 2027 <span aria-hidden="true">·</span> 00:00 GMT</p>
+          <p class="sr-only" id="countdown-status" role="status" aria-live="polite"></p>
         </div>
-        <p class="countdown-caption" id="countdown-caption">until Christmas morning</p>
-      </div>
 
-      <div class="progress-section" aria-label="Christmas progress">
-        <div class="progress-heading"><span>Our journey to Christmas</span><span class="progress-value" id="progress-value">0.0%</span></div>
-        <div class="progress-track" role="progressbar" aria-label="Progress through the countdown to Christmas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
-          <span class="progress-fill" id="progress-fill"></span>
-          <span class="progress-glint" aria-hidden="true"></span>
+        <div class="hero__footer">
+          <span class="hero__rule" aria-hidden="true"></span>
+          <span>NEW YEAR’S EVE <b>2026</b></span>
+          <span class="hero__footer-star" aria-hidden="true">✳</span>
+          <span>WELCOME <b>2027</b></span>
+          <span class="hero__rule" aria-hidden="true"></span>
         </div>
-      </div>
-
-      <div class="hero-actions">
-        <a class="primary-cta" href="./tree.html">
-          <span>Explore the Christmas Tree</span>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5"/></svg>
-        </a>
-        <button class="share-button" id="share-button" type="button" aria-label="Share Everfrost">
+        <button class="share-button" id="share-button" type="button">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4" r="2.2"/><circle cx="5" cy="10" r="2.2"/><circle cx="15" cy="16" r="2.2"/><path d="m7 8.9 5.9-3.7M7 11.1l5.9 3.7"/></svg>
-          <span>Share</span>
+          <span>Share the moment</span>
         </button>
+        <a id="scenesync-cta" class="scenesync-home-cta" href="#scenesync-view" data-scenesync-open="true" aria-controls="scenesync-view">
+          <span class="scenesync-home-cta__mark" aria-hidden="true">✳</span>
+          <span><strong>SceneSync</strong><small>Find your moment. Watch together.</small></span>
+          <span class="scenesync-home-cta__arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
+      <div class="hero__visual-label" aria-hidden="true"><span>THE HOUR IS OURS</span><i></i><span>EST. 00:00</span></div>
     </section>
 
-    <section class="daily-note" aria-labelledby="message-title">
-      <div class="note-ornament" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3v26M3 16h26M7 7l18 18M25 7 7 25"/><circle cx="16" cy="16" r="4"/></svg></div>
-      <div class="note-copy">
-        <p class="section-kicker" id="message-category">A thought for today</p>
-        <p class="daily-message" id="daily-message">May your winter be gentle, and your home be full of light.</p>
-      </div>
-      <span class="note-date" id="message-date"></span>
+    <section class="celebration" id="celebration" hidden>
+      <p class="celebration__eyebrow">THE MOMENT IS HERE</p>
+      <h2>Happy New Year <em>2027</em></h2>
+      <p>A new year. A new beginning.</p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-detail"><span class="footer-label">Local time</span><time id="local-time">--:--:--</time></div>
-    <span class="footer-divider" aria-hidden="true"></span>
-    <div class="footer-detail"><span class="footer-label">Today</span><time id="local-date">—</time></div>
-    <span class="footer-divider" aria-hidden="true"></span>
-    <div class="footer-detail footer-progress"><span class="footer-label">Christmas progress</span><span id="footer-progress">0.0%</span></div>
-    <span class="footer-signature">Made for the most wonderful time <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.5 2.3 5.9 6.2 2.6-6.2 2.4-2.3 6.1-2.4-6.1-6.1-2.4 6.1-2.6z"/></svg></span>
+    <span class="footer-mark" aria-hidden="true">M.</span>
+    <span class="footer-copy">A moment between what was and what will be.</span>
+    <span class="footer-date">LONDON <i>·</i> 01 JAN 2027 <i>·</i> 00:00 GMT</span>
   </footer>
+  </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <main class="scenesync" id="scenesync-view" data-scenesync-view hidden tabindex="-1" aria-labelledby="scenesync-heading">
+    <div class="scenesync__shell">
+      <header class="scenesync-intro">
+        <div class="scenesync-intro__copy">
+          <a class="scenesync-back" href="#home" data-scenesync-home="true">← <span>Back to Midnight</span></a>
+          <p class="scenesync-eyebrow"><span class="scenesync-eyebrow__line" aria-hidden="true"></span>THE SHARED SCREENING ROOM</p>
+          <h1 id="scenesync-heading">Every moment, <em>in sync.</em></h1>
+          <p class="scenesync-intro__summary">Choose a scene, set your timing, and make the pause before play feel like part of the story.</p>
+        </div>
+        <div class="scenesync-intro__seal" aria-hidden="true">
+          <span class="scenesync-intro__seal-ring"></span><span>SS</span><small>SCENE<br>SYNC</small>
+        </div>
+      </header>
 
-  <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
-    <div class="settings-shell">
-      <div class="settings-heading">
-        <div>
-          <p class="section-kicker">Make it your own</p>
-          <h2 id="settings-title">Your winter, your way</h2>
+      <nav class="scenesync-tabs" id="scenesync-tabs" role="tablist" aria-label="SceneSync workspace">
+        <button class="scenesync-tab" id="scenesync-tab-library" type="button" role="tab" data-scenesync-tab="library" aria-controls="scenesync-library-panel" aria-selected="true" tabindex="0">
+          <span class="scenesync-tab__index">01</span><span>Movie Library</span>
+        </button>
+        <button class="scenesync-tab" id="scenesync-tab-my-scenes" type="button" role="tab" data-scenesync-tab="my-scenes" aria-controls="scenesync-my-scenes-panel" aria-selected="false" tabindex="-1">
+          <span class="scenesync-tab__index">02</span><span>My Scenes</span>
+        </button>
+        <button class="scenesync-tab" id="scenesync-tab-console" type="button" role="tab" data-scenesync-tab="console" aria-controls="scenesync-console-panel" aria-selected="false" tabindex="-1">
+          <span class="scenesync-tab__index">03</span><span>Synchronisation Console</span>
+        </button>
+        <span class="scenesync-tabs__rule" aria-hidden="true"></span>
+      </nav>
+
+      <section class="scenesync-panel" id="scenesync-library-panel" role="tabpanel" aria-labelledby="scenesync-tab-library" tabindex="0">
+        <div class="scenesync-panel-heading">
+          <div><p class="scenesync-kicker">DISCOVER A SHARED MOMENT</p><h2>Movie Library</h2><p>Browse a catalogue of moments worth waiting for.</p></div>
+          <div class="scenesync-panel-heading__actions">
+            <button class="scenesync-quiet-button" id="scenesync-export" type="button" aria-label="Export my scenes as JSON"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m0 0 3.5-3.5M10 12 6.5 8.5M3 13v4h14v-4"/></svg><span>Export JSON</span></button>
+            <input class="scenesync-file-input" id="scenesync-import" type="file" accept="application/json,.json" aria-label="Import scenes from a JSON file">
+            <label class="scenesync-quiet-button scenesync-file-button" for="scenesync-import"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5M3 13v4h14v-4"/></svg><span>Import JSON</span></label>
+          </div>
         </div>
-        <button class="icon-button close-settings" type="button" data-close-settings aria-label="Close settings"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
-      </div>
-      <div class="settings-tabs" role="tablist" aria-label="Settings level">
-        <button class="settings-tab active" type="button" role="tab" aria-selected="true" aria-controls="simple-panel" id="simple-tab" data-settings-tab="simple">Simple</button>
-        <button class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="advanced-panel" id="advanced-tab" data-settings-tab="advanced">Advanced</button>
-      </div>
-      <div class="settings-panel" id="simple-panel" role="tabpanel" aria-labelledby="simple-tab" data-settings-panel="simple">
-        <div class="setting-row range-row">
-          <div class="setting-copy"><label for="music-volume">Music volume</label><span>Original Everfrost melody</span></div>
-          <div class="range-control"><input id="music-volume" data-setting="musicVolume" type="range" min="0" max="100" value="100"><output for="music-volume">100%</output></div>
+        <div class="scenesync-library-toolbar">
+          <label class="scenesync-search" for="scenesync-search">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.7"/><path d="m13 13 4 4"/></svg>
+            <span class="sr-only">Search movies and scenes</span>
+            <input id="scenesync-search" type="search" placeholder="Search films or moments…" autocomplete="off" aria-keyshortcuts="Control+K Meta+K">
+            <kbd aria-hidden="true">Ctrl / ⌘ K</kbd>
+          </label>
+          <label class="scenesync-filter" for="scenesync-category"><span class="sr-only">Filter by genre</span>
+            <select id="scenesync-category"><option value="all">All genres</option><option value="Marvel">Marvel</option><option value="Star Wars">Star Wars</option><option value="The Lord of the Rings">The Lord of the Rings</option><option value="Adventure">Adventure</option><option value="Animation">Animation</option><option value="Comedy">Comedy</option><option value="Drama">Drama</option><option value="Fantasy">Fantasy</option><option value="Musical">Musical</option><option value="Romance">Romance</option><option value="Science fiction">Science fiction</option><option value="Custom">Custom</option></select>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+          </label>
+          <div class="scenesync-segmented" role="group" aria-label="Filter scene collection">
+            <button type="button" class="is-active" data-scenesync-filter="all" aria-pressed="true">All scenes</button>
+            <button type="button" data-scenesync-filter="favorites" aria-pressed="false"><span aria-hidden="true">☆</span> Favorites</button>
+            <button type="button" data-scenesync-filter="recent" aria-pressed="false"><span aria-hidden="true">◷</span> Recent</button>
+          </div>
         </div>
-        <div class="setting-row range-row">
-          <div class="setting-copy"><label for="ambient-volume">Ambient volume</label><span>Soft, generated winter wind</span></div>
-          <div class="range-control"><input id="ambient-volume" data-setting="ambientVolume" type="range" min="0" max="100" value="100"><output for="ambient-volume">100%</output></div>
+        <div class="scenesync-library-meta"><span><i aria-hidden="true"></i><span id="scenesync-library-count">CURATED MOMENTS</span></span><span class="scenesync-library-meta__note">Community timestamps are not independently verified. Confirm your edition before scheduling.</span><button class="scenesync-quiet-button" id="scenesync-report" type="button">Report timestamp correction</button><button class="scenesync-quiet-button" id="scenesync-share" type="button">Share sync setup</button><a class="scenesync-quiet-button" href="./scripts/index.html">Install browser companion</a></div>
+        <div class="scenesync-grid" id="scenesync-library-grid" aria-live="polite" aria-label="Movie scenes"></div>
+        <div class="scenesync-empty" data-scenesync-library-empty>
+          <span class="scenesync-empty__ornament" aria-hidden="true">✳</span><h3>Your next favourite moment awaits.</h3><p>Scenes will appear here as the library is connected.</p>
         </div>
-        <div class="setting-row"><div class="setting-copy"><label for="snow-toggle">Falling snow</label><span>A quiet snowfall across the scene</span></div><label class="switch"><input id="snow-toggle" data-setting="snowEnabled" type="checkbox" checked><span class="switch-track"></span><span class="sr-only">Toggle falling snow</span></label></div>
-        <div class="setting-row"><div class="setting-copy"><label for="animation-toggle">Atmospheric motion</label><span>Stars, mist and gentle movement</span></div><label class="switch"><input id="animation-toggle" data-setting="animationsEnabled" type="checkbox" checked><span class="switch-track"></span><span class="sr-only">Toggle atmospheric motion</span></label></div>
-        <div class="setting-row select-row"><div class="setting-copy"><label for="quality-simple">Graphics quality</label><span>Balance detail and performance</span></div><select id="quality-simple" data-setting="graphicsQuality"><option value="low">Low</option><option value="medium" selected>Balanced</option><option value="high">High</option></select></div>
-      </div>
-      <div class="settings-panel" id="advanced-panel" role="tabpanel" aria-labelledby="advanced-tab" data-settings-panel="advanced" hidden>
-        <div class="setting-row range-row"><div class="setting-copy"><label for="snow-density">Snow density</label><span>Number of flakes in the air</span></div><div class="range-control"><input id="snow-density" data-setting="snowDensity" type="range" min="0" max="100" value="55"><output for="snow-density">55%</output></div></div>
-        <div class="setting-row range-row"><div class="setting-copy"><label for="wind-intensity">Wind intensity</label><span>Drift and occasional gusts</span></div><div class="range-control"><input id="wind-intensity" data-setting="windIntensity" type="range" min="0" max="100" value="30"><output for="wind-intensity">30%</output></div></div>
-        <div class="setting-row"><div class="setting-copy"><label for="music-muted">Mute music</label><span>Saved for the shared audio system</span></div><label class="switch"><input id="music-muted" data-setting="musicMuted" type="checkbox"><span class="switch-track"></span><span class="sr-only">Mute music</span></label></div>
-        <div class="setting-row"><div class="setting-copy"><label for="ambient-muted">Mute ambience</label><span>Saved for the shared audio system</span></div><label class="switch"><input id="ambient-muted" data-setting="ambientMuted" type="checkbox"><span class="switch-track"></span><span class="sr-only">Mute ambient sounds</span></label></div>
-        <div class="setting-row"><div class="setting-copy"><label for="particle-toggle">Golden particles</label><span>Tiny lights among the snowfall</span></div><label class="switch"><input id="particle-toggle" data-setting="particlesEnabled" type="checkbox" checked><span class="switch-track"></span><span class="sr-only">Toggle golden particles</span></label></div>
-        <div class="setting-row"><div class="setting-copy"><label for="motion-toggle">Reduced motion</label><span>Limit movement and transitions</span></div><label class="switch"><input id="motion-toggle" data-setting="reducedMotion" type="checkbox"><span class="switch-track"></span><span class="sr-only">Toggle reduced motion</span></label></div>
-        <div class="setting-row select-row"><div class="setting-copy"><label for="quality-advanced">Graphics preset</label><span>Scene detail and particle budget</span></div><select id="quality-advanced" data-setting="graphicsQuality"><option value="low">Quiet</option><option value="medium" selected>Balanced</option><option value="high">Enchanted</option></select></div>
-        <div class="audio-note"><svg class="audio-note-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></svg><span>Sound is created in your browser after you turn it on. Music and ambience controls adjust the live soundscape.</span></div>
-      </div>
-      <div class="settings-bottom"><span class="saved-note" id="saved-note">Your preferences stay on this device.</span><button class="reset-button" type="button" id="reset-settings">Reset to defaults</button></div>
+      </section>
+
+      <section class="scenesync-panel" id="scenesync-my-scenes-panel" role="tabpanel" aria-labelledby="scenesync-tab-my-scenes" tabindex="0" hidden>
+        <div class="scenesync-panel-heading">
+          <div><p class="scenesync-kicker">YOUR PERSONAL COLLECTION</p><h2>My Scenes</h2><p>Keep your own carefully chosen moments close at hand.</p></div>
+          <div class="scenesync-panel-heading__actions">
+            <button class="scenesync-quiet-button" type="button" data-scenesync-filter="favorites"><span aria-hidden="true">☆</span><span>Favourites</span></button>
+            <button class="scenesync-quiet-button" type="button" data-scenesync-edit-selected="true" disabled>Edit selected</button>
+            <button class="scenesync-button scenesync-button--gold" id="scenesync-create" type="button"><span aria-hidden="true">＋</span> Create a scene</button>
+          </div>
+        </div>
+        <div class="scenesync-collection-note"><span class="scenesync-collection-note__icon" aria-hidden="true">✳</span><p>Make it personal. Add a film and a moment you want to share. <span>Scene timestamps remain unverified until confirmed.</span></p></div>
+        <div class="scenesync-grid scenesync-grid--personal" id="scenesync-my-scenes-grid" aria-live="polite" aria-label="Your saved movie scenes"></div>
+        <div class="scenesync-empty" data-scenesync-personal-empty>
+          <span class="scenesync-empty__ornament" aria-hidden="true">✧</span><h3>A collection of your own.</h3><p>Create or import a scene to begin.</p><button class="scenesync-button scenesync-button--outline" type="button" data-scenesync-create-open="true">Create your first scene <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+
+      <section class="scenesync-panel" id="scenesync-console-panel" role="tabpanel" aria-labelledby="scenesync-tab-console" tabindex="0" hidden>
+        <div class="scenesync-panel-heading scenesync-panel-heading--console">
+          <div><p class="scenesync-kicker">READY WHEN YOU ARE</p><h2>Synchronisation Console</h2><p>A considered countdown to your selected moment.</p></div>
+          <div class="scenesync-console-badge"><span class="scenesync-console-badge__lamp" aria-hidden="true"></span><span id="scenesync-state">STANDBY</span></div>
+        </div>
+
+        <div class="scenesync-console-layout">
+          <section class="scenesync-console-card scenesync-console-card--setup" aria-labelledby="scenesync-setup-heading">
+            <div class="scenesync-card-heading"><span class="scenesync-card-heading__number">A</span><div><p class="scenesync-kicker">SESSION DETAILS</p><h3 id="scenesync-setup-heading">Set the moment</h3></div></div>
+            <div class="scenesync-selected" id="scenesync-selected-summary" aria-live="polite">
+              <div class="scenesync-selected__monogram" aria-hidden="true">✳</div>
+              <div class="scenesync-selected__copy"><span class="scenesync-selected__eyebrow">SELECTED SCENE</span><strong id="scenesync-selected-title">No scene selected</strong><p id="scenesync-selected-scene">Choose a scene from the library or your collection.</p></div>
+              <span class="scenesync-selected__status" aria-label="Timestamp unverified">UNVERIFIED</span>
+            </div>
+            <form class="scenesync-timing-form" id="scenesync-timing-form">
+              <label class="scenesync-field scenesync-field--wide" for="scenesync-timestamp-input"><span>Scene timestamp <small>optional · verify before use</small></span><input id="scenesync-timestamp-input" name="sceneTimestamp" type="text" inputmode="text" placeholder="HH:MM:SS · unverified" autocomplete="off" aria-describedby="scenesync-timestamp-note"><small id="scenesync-timestamp-note">Only use a timestamp confirmed for your edition.</small></label>
+              <label class="scenesync-confirm-time"><input id="scenesync-confirm-timestamp" type="checkbox"> I confirmed this timestamp for the selected edition</label>
+              <label class="scenesync-field" for="scenesync-edition"><span>Edition</span><select id="scenesync-edition" name="edition"><option value="standard">Standard / unknown</option><option value="theatrical">Theatrical</option><option value="extended">Extended</option><option value="other">Other edition</option></select></label>
+              <label class="scenesync-field" for="scenesync-playback-offset"><span>Playback offset <small>seconds</small></span><input id="scenesync-playback-offset" name="playbackOffset" type="number" step="0.1" value="0" inputmode="decimal"></label>
+              <div class="scenesync-field scenesync-field--wide scenesync-field--divider"><span class="scenesync-field__label">Your target</span></div>
+              <label class="scenesync-field" for="scenesync-target-date"><span>Date</span><input id="scenesync-target-date" name="targetDate" type="date"></label>
+              <label class="scenesync-field" for="scenesync-target-time"><span>Time</span><input id="scenesync-target-time" name="targetTime" type="time" step="1"></label>
+              <label class="scenesync-field scenesync-field--wide" for="scenesync-timezone"><span>Time zone</span><select id="scenesync-timezone" name="timezone"><option value="Europe/London">London · GMT/BST</option><option value="UTC">UTC</option><option value="America/New_York">New York</option><option value="America/Los_Angeles">Los Angeles</option><option value="Europe/Paris">Paris</option><option value="Asia/Tokyo">Tokyo</option></select></label>
+            </form>
+            <div class="scenesync-console-actions"><button class="scenesync-button scenesync-button--outline" id="scenesync-calculate" type="button">Calculate timing</button><button class="scenesync-button scenesync-button--gold" id="scenesync-activate" type="button"><span aria-hidden="true">◉</span> Activate sync</button></div>
+            <div class="scenesync-notification-row"><div><strong>Moment notifications</strong><small>Permission is requested when enabled.</small></div><label class="scenesync-switch"><input id="scenesync-notifications" type="checkbox"><span class="scenesync-switch__track" aria-hidden="true"></span><span class="sr-only">Enable browser notifications</span></label></div><fieldset class="scenesync-reminder-options"><legend>Reminder cues</legend><label><input type="checkbox" data-reminder-seconds="60" checked> 60 sec</label><label><input type="checkbox" data-reminder-seconds="10" checked> 10 sec</label><label><input type="checkbox" data-reminder-seconds="5" checked> 5 sec</label><label><input type="checkbox" id="scenesync-scene-reminder"> Scene cue</label></fieldset>
+          </section>
+
+          <section class="scenesync-console-card scenesync-console-card--display" aria-labelledby="scenesync-display-heading">
+            <div class="scenesync-card-heading"><span class="scenesync-card-heading__number">B</span><div><p class="scenesync-kicker">THE COUNTDOWN</p><h3 id="scenesync-display-heading">A moment away</h3></div><span class="scenesync-console-live"><i aria-hidden="true"></i>LOCAL</span></div>
+            <div class="scenesync-display" aria-live="off">
+              <p class="scenesync-display__label">TIME UNTIL YOUR SCENE</p>
+              <output class="scenesync-display__time" id="scenesync-remaining">--:--:--</output>
+              <div class="scenesync-display__target"><span>SCENE CUE</span><strong id="scenesync-scene-countdown">Awaiting timing</strong></div>
+            </div>
+            <div class="scenesync-run-meta"><div><span>START TIME</span><strong id="scenesync-start-time">Not scheduled</strong></div><div><span>SESSION STATE</span><strong id="scenesync-status-message" role="status" aria-live="polite">Select a scene and set your target time.</strong></div><div><span>PLAYER POSITION</span><strong id="scenesync-playback-position">Manual mode · no player data</strong></div><div><span>COMPANION</span><strong id="scenesync-companion-status">MANUAL MODE</strong></div></div>
+            <div class="scenesync-manual-adjust">
+              <div><p class="scenesync-kicker">FINE ADJUSTMENT</p><strong>Manual timing correction</strong></div>
+              <div class="scenesync-adjust-controls" role="group" aria-label="Adjust timing offset">
+                <button type="button" data-scenesync-adjust="-5" aria-label="Subtract five seconds">−5s</button><button type="button" data-scenesync-adjust="-1" aria-label="Subtract one second">−1s</button><output id="scenesync-manual-offset" aria-label="Manual adjustment">0s</output><button type="button" data-scenesync-adjust="1" aria-label="Add one second">+1s</button><button type="button" data-scenesync-adjust="5" aria-label="Add five seconds">+5s</button>
+              </div>
+            </div>
+            <div class="scenesync-console-actions scenesync-console-actions--display"><button class="scenesync-button scenesync-button--outline" id="scenesync-cancel" type="button">Cancel session</button><label class="scenesync-provider-control" for="scenesync-provider"><span>Streaming service</span><select id="scenesync-provider"><option value="disneyplus">Disney+</option><option value="netflix">Netflix</option><option value="primevideo">Prime Video</option><option value="max">Max</option><option value="hulu">Hulu</option><option value="amazonvideo">Amazon Video</option></select></label><button class="scenesync-button scenesync-button--gold" id="scenesync-export-companion" type="button">Export to SceneSync Companion</button></div>
+          </section>
+        </div>
+
+        <details class="scenesync-diagnostics" id="scenesync-advanced">
+          <summary><span class="scenesync-diagnostics__icon" aria-hidden="true">⌁</span><span><strong>Advanced diagnostics</strong><small>Clock references, target epoch and drift</small></span><span class="scenesync-diagnostics__chevron" aria-hidden="true">⌄</span></summary>
+          <div class="scenesync-diagnostics__grid">
+            <div><span>CURRENT EPOCH</span><output id="scenesync-current-epoch">—</output></div>
+            <div><span>TARGET EPOCH</span><output id="scenesync-target-epoch">—</output></div>
+            <div><span>START EPOCH</span><output id="scenesync-start-epoch">—</output></div>
+            <div><span>MEASURED DRIFT</span><output id="scenesync-drift">—</output></div>
+          </div>
+          <p class="scenesync-diagnostics__footnote">Diagnostics are local to this browser session; scene timing is not independently verified.</p>
+        </details>
+      </section>
+
+      <footer class="scenesync-footer"><span class="scenesync-footer__mark">M.</span><span>Made for the moments between the moments.</span><a href="#home" data-scenesync-home="true">Return to Midnight <span aria-hidden="true">↗</span></a></footer>
+    </div>
+  </main>
+
+  <template id="scenesync-scene-card-template">
+    <article class="scenesync-scene-card" data-scene-id="" tabindex="-1">
+      <button class="scenesync-scene-card__select" type="button" data-scene-id="" aria-label="Select scene">
+        <span class="scenesync-scene-card__art" aria-hidden="true"><span class="scenesync-scene-card__art-mark">✳</span><span class="scenesync-scene-card__poster-title">Movie title</span><span class="scenesync-scene-card__poster-year"></span></span>
+        <span class="scenesync-scene-card__content"><span class="scenesync-scene-card__category">SCENE</span><strong class="scenesync-scene-card__title">Scene title</strong><span class="scenesync-scene-card__film">Film title</span><span class="scenesync-scene-card__description"></span><span class="scenesync-scene-card__timestamp">Timestamp unverified</span></span>
+      </button>
+      <button class="scenesync-scene-card__favorite" type="button" data-scene-id="" aria-label="Add scene to favourites" aria-pressed="false">☆</button>
+      <div class="scenesync-scene-card__actions"></div>
+    </article>
+  </template>
+
+  <dialog class="scenesync-dialog" id="scenesync-dialog" aria-labelledby="scenesync-dialog-title">
+    <form id="scenesync-form" method="dialog" class="scenesync-dialog__form">
+      <div class="scenesync-dialog__top"><p class="scenesync-kicker">ADD OR EDIT A MOMENT</p><button class="scenesync-icon-button" type="button" data-scenesync-dialog-close aria-label="Close dialog">×</button></div>
+      <h2 id="scenesync-dialog-title" data-scenesync-dialog-mode="create">Create a scene</h2><p class="scenesync-dialog__intro">A moment worth finding again.</p>
+      <label class="scenesync-field" for="scenesync-scene-name"><span>Scene name</span><input id="scenesync-scene-name" name="sceneName" type="text" placeholder="e.g. The final reveal" required maxlength="100"></label>
+      <label class="scenesync-field" for="scenesync-film-name"><span>Film title</span><input id="scenesync-film-name" name="filmName" type="text" placeholder="Movie or special title" required maxlength="120"></label>
+      <label class="scenesync-field" for="scenesync-scene-timestamp"><span>Elapsed timestamp <small>optional · not press-play time</small></span><input id="scenesync-scene-timestamp" name="timestamp" type="text" inputmode="text" placeholder="HH:MM:SS"></label>
+      <label class="scenesync-field" for="scenesync-scene-timestamp-source"><span>Timestamp source</span><input id="scenesync-scene-timestamp-source" name="timestampSource" type="text" placeholder="Edition, source, or how you checked it" maxlength="240"></label>
+      <label class="scenesync-field" for="scenesync-scene-edition"><span>Edition / version</span><input id="scenesync-scene-edition" name="edition" type="text" placeholder="Theatrical, stream, etc."></label>
+      <label class="scenesync-field" for="scenesync-scene-year"><span>Release year</span><input id="scenesync-scene-year" name="year" type="number" min="1888" max="2200" placeholder="Optional"></label>
+      <label class="scenesync-field" for="scenesync-scene-description"><span>Description</span><textarea id="scenesync-scene-description" name="description" rows="3" maxlength="1000"></textarea></label>
+      <label class="scenesync-field" for="scenesync-scene-category"><span>Category</span><select id="scenesync-scene-category" name="category"><option value="custom">Custom</option><option value="epic-moments">Epic moments</option><option value="time-space">Time &amp; space</option><option value="cinema-classics">Cinema classics</option></select></label>
+      <label class="scenesync-field" for="scenesync-scene-genre"><span>Genre / collection</span><input id="scenesync-scene-genre" name="genre" type="text" placeholder="e.g. Marvel, comedy" maxlength="60"></label>
+      <label class="scenesync-dialog__spoiler"><input type="checkbox" name="spoiler"> Mark as spoiler</label>
+      <p class="scenesync-dialog__note">No poster image or verified runtime is attached to this entry.</p>
+      <div class="scenesync-dialog__actions"><button class="scenesync-button scenesync-button--outline" type="button" data-scenesync-dialog-close>Cancel</button><button class="scenesync-button scenesync-button--gold" type="submit" value="create">Save scene</button></div>
+    </form>
+  </dialog>
+  <dialog class="scenesync-dialog scenesync-test-dialog" id="scenesync-test-dialog" aria-labelledby="scenesync-test-title">
+    <div class="scenesync-dialog__form">
+      <div class="scenesync-dialog__top"><p class="scenesync-kicker">MANUAL PLAYBACK PREVIEW</p><button class="scenesync-icon-button" type="button" data-scenesync-test-close aria-label="Close test movie instructions">×</button></div>
+      <h2 id="scenesync-test-title">Test Movie</h2>
+      <p id="scenesync-test-status" class="scenesync-test-status" role="status" aria-live="polite">Preparing your preview…</p>
+      <div class="scenesync-test-times"><div><span>SEEK TO AND PAUSE</span><strong id="scenesync-test-seek">—</strong></div><div><span>SCENE TIMESTAMP</span><strong id="scenesync-test-scene">—</strong></div></div>
+      <p id="scenesync-test-instructions" class="scenesync-dialog__note">The preview does not change your SceneSync schedule. Search for the title with your preferred provider, seek manually, pause, then press Play yourself. No player commands are sent.</p>
+      <a id="scenesync-test-link" class="scenesync-button scenesync-button--gold scenesync-test-link" href="https://www.disneyplus.com/" target="_blank" rel="noopener noreferrer">Search streaming options ↗</a>
+      <p class="scenesync-test-source" id="scenesync-test-source"></p>
+      <div class="scenesync-dialog__actions"><button class="scenesync-button scenesync-button--outline" type="button" data-scenesync-test-close>Close</button></div>
     </div>
   </dialog>
-
-  <noscript><p class="noscript-message">Everfrost needs JavaScript for its countdown and winter atmosphere. Please enable it to continue.</p></noscript>
+  <div class="scenesync-toast" id="scenesync-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript-message">Midnight needs JavaScript to bring the countdown to life. Please enable it to continue.</p></noscript>
 </body>
 </html>
